@@ -1,0 +1,47 @@
+body {
+	margin: 0;
+	padding: 0;
+}
+
+.containers {
+	min-height: 100vh;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	background: #323755;		
+}
+
+.form {
+	min-width: 230px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.form .input {
+	border-bottom: 1px solid #fff;
+	padding-bottom: 7px;
+	margin-bottom: 30px;
+}
+
+.form .input input {
+	background: #323755;
+	border: none;
+	outline: none;
+	color: #fff;
+	padding-left: 20px;
+}
+
+.form button[type="submit"] {
+	padding: 10px;
+	background: transparent;
+	border: 1px solid #fff;
+	color: #fff;
+	font-size: 16px;
+	cursor: pointer;
+}
+li.actives{
+    background: #37ad98;
+    border-radius: 20px;
+    color: #fff;
+}
