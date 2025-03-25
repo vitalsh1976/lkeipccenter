@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Artisan;
 use App\Http\Controllers\AssignmentController;
 use App\Http\Controllers\BearController;
 use App\Http\Controllers\DeliveryController;
+use App\Http\Controllers\EventController;
 use Laravel\Socialite\Facades\Socialite;
 use Illuminate\Http\Request;
 
@@ -143,6 +144,14 @@ Route::middleware(['auth'])->group(function () {
     });
 
     Route::resource('publications', PublicationController::class);
+    Route::resource('events', EventController::class)->only([
+        'index', 'create', 'store'
+    ]);
+    Route::group(['middleware' => ['role:eventchanger']], function () {
+        Route::resource('events', EventController::class)->only([
+            'update', 'edit', 'destroy'
+        ]);
+    });
 });
 
 // Route::get('/auth/redirect', function () {
