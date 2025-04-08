@@ -4,12 +4,14 @@
 			<div class="collapse navbar-collapse justify-content-end" id="navbarSupportedContent">
 				<div class="header_container">
 					<div class="header__buttons">
+						<a class="top-button" href="{{route('events.create')}}">Создать мероприятие</a>
 						<button onclick="window.open('https://eipc.center/pages/info-request.php', '_blank')" class="header__button">Добавить Инфоповод</button>
 						<button onclick="window.open('https://eipc.center/pages/publication-request.php', '_blank')" class="header__button">Добавить Публикацию</button>
 						@unlessrole('test-user')
 						<a class="top-button" href="{{route('create-news')}}">Добавить Новость</a>
 						@endunlessrole
 						<a class="top-button" href="{{route('create-conf-req-form')}}">Создать запрос на проведение конференции</a>
+						
 					</div>
 				</div>
 				<div class="dropdown me-5">

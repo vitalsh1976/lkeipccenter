@@ -18,13 +18,17 @@
     </ul>
 </div>
 @endif
-
+<style>
+    .small {
+        font-size: 10px;
+    }
+</style>
 <div class="conf-reqs-container border border-1 rounded p-3 mb-3">
     <div class="d-grid gap-2 d-md-flex justify-content-md-end">
         <a href="{{route('events.create')}}" class="btn btn-success m-2">Добавить мероприятие</a>
     </div>
     <h3>Мероприятия</h3>
-    <table class="table table-bordered">
+    <table class="table table-bordered small">
         <thead>
             <tr>
                 <th>Дата начала</th>
@@ -56,7 +60,11 @@
                 <td>{{$event->resolution}}</td>
                 <td>{{$event->media}}</td>
                 <td>{{$event->news_link}}</td>
+                @isset($event->creator->name)
                 <td>{{$event->creator->name}}</td>
+                @else
+                <td>Неизвестный пользователь</td>
+                @endisset
                 @role('eventchanger')
                 <td><a href="{{route('events.edit', $event->id)}}">изменить</a></td>
                 @endrole
