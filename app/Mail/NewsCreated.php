@@ -33,7 +33,7 @@ class NewsCreated extends Mailable implements ShouldQueue
     {
         // return $this->view('view.name');
         // !!!переделать!!!
-        $email = $this->from('support@eipc.center', 'lk.eipc.center')
+        $email = $this->from('noreply@eipc-center.ru', 'lk.eipc.center')
         ->view('emails.news-create');
         return $email;
     }

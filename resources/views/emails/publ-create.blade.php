@@ -24,3 +24,5 @@
     <p>Ключевые слова: {{$publication->keywords}}</p>
 </div>
 <hr>
+<h5>Для просмотра и редактирования публикации перейдите по ссылке</h5>
+<a class="text-center" href="https://lk.eipc.center/publications/{{$publication->id}}">ССЫЛКА</a>

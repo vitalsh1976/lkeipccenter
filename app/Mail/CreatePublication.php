@@ -31,7 +31,7 @@ class CreatePublication extends Mailable implements ShouldQueue
      */
     public function build()
     {
-        $email = $this->from('support@eipc.center', 'lk.eipc.center')
+        $email = $this->from('noreply@eipc-center.ru', 'lk.eipc.center')
             ->view('emails.publ-create');
         if ($this->publication->image_path != "") {
             $email->attachFromStorage($this->publication->image_path);

@@ -28,7 +28,7 @@ class EventCreated extends Mailable
      */
     public function build()
     {
-        $email = $this->from('support@eipc.center', 'lk.eipc.center')
+        $email = $this->from('noreply@eipc-center.ru', 'lk.eipc.center')
         ->view('emails.event-created');
         return $email;
     }

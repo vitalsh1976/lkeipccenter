@@ -82,28 +82,28 @@ class PublicationController extends Controller
             array_push($filters, $filter->eipc_id);
             // dd($filter->eipc_id);
         }
-        if ($request->accessType == "Внутренний") {
-            $request->file('pdf_file_site')->storeAs(
-                'public/publ/' . $publication->id . '/site',
-                'site_pdf_' . $publication->id . '.' . $request->file('pdf_file_site')->getClientOriginalExtension(),
-            );
-            $pdfFileSitePath = "/storage/publ/" . $publication->id . '/site/' . 'site_pdf_' . $publication->id . '.' . $request->file('pdf_file_site')->getClientOriginalExtension();
-            $publication->pdf_path_site = $pdfFileSitePath;
-        }
-
         $request->file('pdf_file')->storeAs(
             'public/publ/' . $publication->id,
-            'full_pdf_' . $publication->id . '.' . $request->file('pdf_file')->getClientOriginalExtension(),
+            $request->file('pdf_file')->getClientOriginalName(),
         );
         $request->file('photo')->storeAs(
             'public/publ/' . $publication->id,
-            'photo_' . $publication->id . '.' . $request->file('photo')->getClientOriginalExtension(),
+            $request->file('photo')->getClientOriginalName(),
         );
-        $pdfFilePath = "/storage/publ/" . $publication->id . '/' . 'full_pdf_' . $publication->id . '.' . $request->file('pdf_file')->getClientOriginalExtension();
-        $publication->pdf_path = $pdfFilePath;
-        $imagePath = "/storage/publ/" . $publication->id . '/' . 'photo_' . $publication->id . '.' . $request->file('photo')->getClientOriginalExtension();
-        $publication->image_path = $imagePath;
+        $base64PdfForSite = false;
+        if ($request->accessType == "Внутренний") {
+            $request->file('pdf_file_site')->storeAs(
+                'public/publ/' . $publication->id . '/site',
+                $request->file('pdf_file_site')->getClientOriginalName(),
+            );
+            $publication->pdf_path_site = "/storage/publ/" . $publication->id . '/site/' . $request->file('pdf_file_site')->getClientOriginalName();
+            $base64PdfForSite = base64_encode(file_get_contents("storage/publ/" . $publication->id . '/site/' . $request->file('pdf_file_site')->getClientOriginalName()));
+        }
+        $publication->pdf_path = "/storage/publ/" . $publication->id . '/' . $request->file('pdf_file')->getClientOriginalName();
+        $publication->image_path = "/storage/publ/" . $publication->id . '/' . $request->file('photo')->getClientOriginalName();
         $publication->save();
+        $base64str = base64_encode(file_get_contents("storage/publ/" . $publication->id . '/' . $request->file('pdf_file')->getClientOriginalName()));
+        $base64picture = base64_encode(file_get_contents("storage/publ/" . $publication->id . '/' . $request->file('photo')->getClientOriginalName()));
         // $base64str = base64_encode(file_get_contents("storage/publ/" . $publication->id . '/' . $request->file('pdf_file')->getClientOriginalName()));
 
 
@@ -127,12 +127,12 @@ class PublicationController extends Controller
             }
         }
         // die();
-        $ch = curl_init('http://eipc/scripts/lk-queries.php');
+        $ch = curl_init('https://eipc.center/scripts/create_material_from_lk.php');
         $siteFile = null;
         if ($request->accessType == "Внутренний") {
-            $siteFile = new \CURLFile($pdfFileSitePath);
+            $siteFile = new \CURLFile($_FILES['pdf_file_site']['tmp_name'], $_FILES['pdf_file_site']['type'], $_FILES['pdf_file_site']['name']);
         } else {
-            $siteFile = new \CURLFile($pdfFilePath);
+            $siteFile = new \CURLFile($_FILES['pdf_file']['tmp_name'], $_FILES['pdf_file']['type'], $_FILES['pdf_file']['name']);
         }
         $data = [
             'lk_id' => $publication->id,
@@ -147,7 +147,7 @@ class PublicationController extends Controller
             'publicationYear' => $request->publicationYear,
             'authors' => $authorsString,
             'filters' => json_encode($filters),
-            'photo' => new \CURLFile($imagePath),
+            'photo' => new \CURLFile($_FILES['photo']['tmp_name'], $_FILES['photo']['type'], $_FILES['photo']['name']),
             'pdf_file' => $siteFile,
         ];
         // dd($data);
@@ -200,7 +200,7 @@ class PublicationController extends Controller
         // curl_close($eirch);
         // echo $html," ";
 
-        return redirect()->route('publications.index')->with('success', 'Публикация успешно создана');
+        return redirect()->route('publications.index')->with('success', $html . "Публикация успешно создана, Ответ eipc.center - " . curl_getinfo($ch, CURLINFO_HTTP_CODE));
     }
 
     /**
@@ -263,7 +263,7 @@ class PublicationController extends Controller
         $publication->publicationTitle = $request->publicationTitle;
         $publication->annotation = $request->annotation;
         $publication->publicationType = $request->publicationType;
-        $publication->industry = $request->industry; 
+        $publication->industry = $request->industry;
         $publication->accessType = $request->accessType;
         $publication->publicationYear = $request->publicationYear;
         $publication->user_id = Auth::id();
@@ -287,7 +287,7 @@ class PublicationController extends Controller
             // dd($filter->eipc_id);
         }
 
-        $ch = curl_init('http://eipc/scripts/lk-publication-update.php');
+        $ch = curl_init('http://eipc/scripts/update_material_from_lk.php');
 
         $data = [
             'lk_id' => $publication->id,
@@ -315,7 +315,7 @@ class PublicationController extends Controller
         $html = curl_exec($ch);
         curl_close($ch);
 
-        return redirect()->route('publications.index')->with('success', 'Публикация успешно изменена');
+        return redirect()->route('publications.index')->with('success', $html . "Публикация успешно изменена, Ответ eipc.center - " . curl_getinfo($ch, CURLINFO_HTTP_CODE));
     }
 
     /**

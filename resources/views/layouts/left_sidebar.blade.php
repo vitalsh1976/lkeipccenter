@@ -111,6 +111,14 @@
         </a>
       </li>
       @endrole
+      <li class="">
+        <a href="{{ route('photos') }}" class="nav-link nav-link-left text-black with-icon mx-0">
+          <svg class="bi me-222" width="16" height="16">
+            <use xlink:href="#people-circle"></use>
+          </svg>
+          Фотографии
+        </a>
+      </li>
       @foreach($usefulLinks as $uLink)
       <li class="">
         <a href="{{ $uLink->url }}" class="nav-link nav-link-left text-black with-icon mx-0">

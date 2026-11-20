@@ -22,17 +22,68 @@
     .small {
         font-size: 10px;
     }
+
+    .sort {
+        cursor: pointer;
+    }
+
+    .pagination li {
+        display: inline-block;
+        padding: 5px;
+        width: 20%;
+        margin: 0 auto;
+    }
+
+    .sort:focus {
+        outline: none;
+    }
+
+    .sort:after {
+        width: 0;
+        height: 0;
+        border-left: 5px solid transparent;
+        border-right: 5px solid transparent;
+        border-bottom: 5px solid transparent;
+        content: "";
+        position: relative;
+        top: -10px;
+        right: -5px;
+    }
+
+    .sort.asc:after {
+        width: 0;
+        height: 0;
+        border-left: 5px solid transparent;
+        border-right: 5px solid transparent;
+        border-top: 5px solid lightgray;
+        content: "";
+        position: relative;
+        top: 13px;
+        right: -5px;
+    }
+
+    .sort.desc:after {
+        width: 0;
+        height: 0;
+        border-left: 5px solid transparent;
+        border-right: 5px solid transparent;
+        border-bottom: 5px solid lightgray;
+        content: "";
+        position: relative;
+        top: -10px;
+        right: -5px;
+    }
 </style>
-<div class="conf-reqs-container border border-1 rounded p-3 mb-3">
+<div class="conf-reqs-container border border-1 rounded p-3 mb-3" id="eventList">
     <div class="d-grid gap-2 d-md-flex justify-content-md-end">
         <a href="{{route('events.create')}}" class="btn btn-success m-2">Добавить мероприятие</a>
     </div>
     <h3>Мероприятия</h3>
-    <table class="table table-bordered small">
+    <table class="table table-bordered small" id="events">
         <thead>
             <tr>
-                <th>Дата начала</th>
-                <th>Дата окончания</th>
+                <th class="sort" data-sort="begin_date">Дата начала</th>
+                <th class="sort" data-sort="end_date">Дата окончания</th>
                 <th>Название события</th>
                 <th>Место проведения</th>
                 <th>Организатор (Приглашающая сторона)</th>
@@ -43,15 +94,15 @@
                 <th>Ссылка на новость</th>
                 <th>Добавил мероприятие</th>
                 @role('eventchanger')
-                <th >Действие</th>
+                <th>Действие</th>
                 @endrole
             </tr>
         </thead>
-        <tbody>
+        <tbody class="list">
             @foreach($events as $event)
             <tr>
-                <td>{{$event->begin_date}}</td>
-                <td>{{$event->event_end_date}}</td>
+                <td class="begin_date">{{$event->begin_date}}</td>
+                <td class="end_date">{{$event->event_end_date}}</td>
                 <td>{{$event->event_name}}</td>
                 <td>{{$event->event_place}}</td>
                 <td>{{$event->organizer}}</td>
@@ -72,9 +123,7 @@
             @endforeach
         </tbody>
     </table>
-    <div class="d-flex">
-        {!! $events->links() !!}
-    </div>
+    <ul class="pagination"></ul>
 </div>
-
+<script src="/js/list.js"></script>
 @endsection

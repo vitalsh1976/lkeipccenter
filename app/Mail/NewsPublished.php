@@ -33,7 +33,7 @@ class NewsPublished extends Mailable implements ShouldQueue
     public function build()
     {
         // return $this->view('view.name');
-        $email = $this->from('support@eipc.center', 'lk.eipc.center')
+        $email = $this->from('noreply@eipc-center.ru', 'lk.eipc.center')
         ->view('emails.news-published');
         // if(count($this->news->files) > 0 ){
         //     foreach($this->news->files as $file){

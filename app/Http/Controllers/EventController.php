@@ -18,7 +18,8 @@ class EventController extends Controller
      */
     public function index()
     {
-        $events = Event::with('creator')->orderByDesc('id')->paginate(15);
+        // $events = Event::with('creator')->orderByDesc('id')->paginate(5);
+        $events = Event::with('creator')->orderByDesc('id')->get();
         return view('events/index', [
             'events' => $events
         ]);

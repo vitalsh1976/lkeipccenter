@@ -63,6 +63,9 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/ndt-discussion-users', function () {
         return view('discussion-users');
     });
+    Route::get('/photos', function () {
+        return view('photos.photos');
+    })->name('photos');
     // Route::post('/logout', [Controller::class, 'logout'])->name('newlogout');
     Route::post('/logout', function (Request $request) {
         Auth::logout();

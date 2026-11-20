@@ -409,6 +409,18 @@ document.addEventListener("DOMContentLoaded", function () {
         );
     }
 
+    let events = document.getElementById("events")
+    if(events){
+        let eventsListener = document.getElementById("eventList");
+        var options = {
+            valueNames: ["begin_date", "end_date"],
+            page: 15,
+            pagination: true,
+            indexAsync: true
+        };
+        var eventsList = new List(eventsListener, options);
+    }
+
     let search_input = document.getElementById("search_input");
     if (search_input) {
         // let find_phone_book = document.getElementById("find_phone_book")

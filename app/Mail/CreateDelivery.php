@@ -31,7 +31,7 @@ class CreateDelivery extends Mailable
      */
     public function build()
     {
-        $email = $this->from('support@eipc.center', 'lk.eipc.center')
+        $email = $this->from('noreply@eipc-center.ru', 'lk.eipc.center')
         ->view('emails.create-delivery');
         return $email;
     }

@@ -31,7 +31,7 @@ class ConfReqShipped extends Mailable implements ShouldQueue
      */
     public function build()
     {
-        $email = $this->from('support@eipc.center', 'lk.eipc.center')
+        $email = $this->from('noreply@eipc-center.ru', 'lk.eipc.center')
         ->view('emails.conf-req-create')->attachFromStorage('public/' . $this->conf_req->file_path);
         return $email;
     }

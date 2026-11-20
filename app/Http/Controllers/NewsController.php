@@ -142,7 +142,7 @@ class NewsController extends Controller
         if (!$user->hasRole('newschecker') && $request->status == 6) {
             return redirect()->back()->with('error', 'У вас недостаточно прав.');
         }
-        
+
         $status = $news->news_status_id;
         $news->news_status_id = $request->status ? $request->status : $status;
         $news->checker_comment = $request->checker_comment;
@@ -151,7 +151,7 @@ class NewsController extends Controller
         $news->save();
         $updatedNews = News::find($id);
         $text = "Пользователь " . $updatedNews->checker->name . " изменил(а) статус заявки на новость на " . $updatedNews->status->name . " с комментарием " . $updatedNews->checker_comment; //текст для логов
-        
+
         $this->createLog($user->id, $updatedNews->id, $text);
         if ($status == $updatedNews->news_status_id) {
             return redirect()->route('news-list')->with('error', 'Вы не поменяли статус новости.');
@@ -168,7 +168,7 @@ class NewsController extends Controller
         if ($updatedNews->news_status_id == 6) {
             Mail::to('v.shupenya@gigadesk.ru')->send(new NewsError($updatedNews)); //новость размещена
         }
-        
+
         return redirect()->route('news-list')->with('success', 'Статус новости изменен.');
     }
 
@@ -183,7 +183,7 @@ class NewsController extends Controller
 
     public function update(Request $request, $id)
     {
-        
+
         if (isset($request->text_change)) {
             $news = News::find($id);
             $user = Auth::user();
