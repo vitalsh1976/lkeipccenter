@@ -45,7 +45,7 @@
       </li>
       <li>
         <a href="{{ route('ker') }}" class="nav-link text-black mx-4">
-          
+
           КЭР
           <img src="{{asset ('storage/icons/img-cloud-1c.png')}}" class="float-end" height="25" alt="">
         </a>
@@ -111,7 +111,7 @@
     <div class="row mt-5">
       <a class="btn btn-secondary btn-sm col-6 offset-2" href="{{ route('useful-links.index') }}">Управление ссылками</a>
     </div>
-    
+
   </div>
 </div>
 @endauth

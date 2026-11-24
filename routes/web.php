@@ -16,6 +16,8 @@ use App\Http\Controllers\AssignmentController;
 use App\Http\Controllers\BearController;
 use App\Http\Controllers\DeliveryController;
 use App\Http\Controllers\EventController;
+use App\Http\Controllers\TransportController;
+use App\Http\Controllers\VisitController;
 use Laravel\Socialite\Facades\Socialite;
 use Illuminate\Http\Request;
 
@@ -92,7 +94,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/delivery/edit/{id}', [DeliveryController::class, 'edit'])->name('edit-delivery');
         Route::put('/delivery/update/{id}', [DeliveryController::class, 'update'])->name('update-delivery');
     });
-    
+
 
     Route::get('/ppee', function () {
         return view('ppee/index');
@@ -155,6 +157,8 @@ Route::middleware(['auth'])->group(function () {
             'update', 'edit', 'destroy'
         ]);
     });
+    Route::resource('visits', VisitController::class)->only(['create', 'store']);
+    Route::resource('transports', TransportController::class)->only(['create', 'store']);
 });
 
 // Route::get('/auth/redirect', function () {

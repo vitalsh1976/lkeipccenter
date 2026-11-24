@@ -1,4 +1,38 @@
 document.addEventListener("DOMContentLoaded", function () {
+
+    if (document.getElementById("create-visit-form")){
+        const is_car = document.getElementById("is_transport")
+        const car_data = document.querySelector(".car_data")
+        is_car.addEventListener("change", function(){
+            if(is_car.checked){
+                car_data.classList.remove("d-none")
+            } else {
+                car_data.classList.add("d-none")
+            }
+        })
+        var select_box_element = document.querySelector("#target_user");
+
+        dselect(select_box_element, {
+            search: true,
+        });
+    }
+    if (document.getElementById("create-transport-form")){
+        var select_box_element_1 = document.querySelector("#target_user");
+        var select_box_element_2 = document.querySelector("#owner_id");
+        var select_box_element_3 = document.querySelector("#responsible_employee")
+
+        dselect(select_box_element_1, {
+            search: true,
+        });
+        dselect(select_box_element_2, {
+            search: true,
+        });
+        dselect(select_box_element_3, {
+            search: true,
+        });
+
+    }
+
     if (document.getElementById("edit-news-form")) {
         let spinner =
             '<div class="spinner-border text-danger position-absolute top-50 start-50" style="z-index: 5" role="status"> <span class="visually-hidden">Loading...</span></div>';
