@@ -6,7 +6,11 @@ services:
             args:
                 user: admin
                 uid: 1000
+<<<<<<< HEAD
             context: .
+=======
+            context: /
+>>>>>>> b665a6a05c85efbdfc8a30edd769aeec90c714f6
             dockerfile: Dockerfile
         container_name: php-fpmm
         restart: unless-stopped
