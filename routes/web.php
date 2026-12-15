@@ -73,7 +73,8 @@ Route::middleware(['auth'])->group(function () {
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-        return redirect('https://auth.eipc.center/application/o/lk/end-session/');
+        // return redirect('https://auth.eipc.center/application/o/lk/end-session/');
+        return true;
     })->name('newlogout');
     // Route::get('/', [Controller::class, 'indexI'])->name('home');
     Route::get('/', [AssignmentController::class, 'index'])->name('home');
@@ -157,8 +158,15 @@ Route::middleware(['auth'])->group(function () {
             'update', 'edit', 'destroy'
         ]);
     });
-    Route::resource('visits', VisitController::class)->only(['create', 'store']);
+    Route::put('/visits/{visit}/change-status', [VisitController::class, 'changeVisitStatus'])->name('change-visit-status');
+    Route::resource('visits', VisitController::class)->only(['create', 'store', 'index', 'show']);
+
+    // тут только пользователь, который создал заявку
+    Route::resource('visits', VisitController::class)->only(['edit', 'update']);
     Route::resource('transports', TransportController::class)->only(['create', 'store']);
+
+    // тут только пользователь, который создал заявку
+    Route::resource('transports', TransportController::class)->only(['edit', 'update']);
 });
 
 // Route::get('/auth/redirect', function () {

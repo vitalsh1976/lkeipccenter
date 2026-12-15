@@ -68,7 +68,11 @@ class TransportController extends Controller
      */
     public function edit(Transport $transport)
     {
-        //
+        $users = User::all();
+        return view('transport.edit', [
+            'users' => $users,
+            'transport' => $transport
+        ]);
     }
 
     /**
@@ -76,7 +80,7 @@ class TransportController extends Controller
      */
     public function update(UpdateTransportRequest $request, Transport $transport)
     {
-        //
+        return true;
     }
 
     /**

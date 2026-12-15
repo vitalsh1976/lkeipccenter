@@ -32,6 +32,13 @@
 		  <div class="circle_active"></div>
         </a>
       </li>
+      <li class="{{ Request::routeIs('transports.create') ? 'actives' : '' }}">
+        <a href="{{ route('transports.create') }}" class="nav-link nav-link-left text-black with-icon mx-0">
+		  <div class="circle"></div>
+          Заявка на транспорт
+		  <div class="circle_active"></div>
+        </a>
+      </li>
       <li class="{{ Request::routeIs('cmk') ? 'actives' : '' }}">
         <a href="{{ route('cmk') }}" class="nav-link nav-link-left text-black with-icon mx-0">
 		  <div class="circle"></div>

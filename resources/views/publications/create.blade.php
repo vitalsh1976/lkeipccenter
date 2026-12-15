@@ -97,6 +97,22 @@
             </div>
 
         </div>
+
+        <div class="col-12 p-2 my-1 border rounded">
+            <h5 class="text-center">Относится ли к серии статей (книг). Отмечать только если относится</h5>
+            <div class="row">
+                @foreach($series as $serie)
+                <div class="col-4">
+                    <div class="form-check form-switch">
+                        <label for="serie_{{ $serie->id }}" class="form-check-label">{{ $serie->name }}</label>
+                        <input type="checkbox" class="form-check-input" value="{{ $serie->id }}" id="serie_{{ $serie->id }}" name="series[]" role="switch">
+                    </div>
+                </div>
+                @endforeach
+            </div>
+
+        </div>
+
         <div class="col-6 p-2 my-1 border rounded">
             <label for="industry" class="form-label">Отрасль промышленности</label>
             <!-- <input name="industry" id="industry" class="form-control" /> -->

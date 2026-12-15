@@ -71,7 +71,45 @@
                 </select>
             </div>
         </div>
-        <div class="row mb-3">
+        <div class="row my-4">
+            <div class="col-md-4 form-check form-switch">
+                <input type="checkbox" name="is_boss" id="is_boss" class="form-check-input" role="switch" value="1" @isset($user->boss) checked @endisset>
+                <label for="is_boss">Начальник отдела</label>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4">
+                <label for="cabinet_number" class="col-md-4 col-form-label text-md-end">Кабинет</label>
+                <input id="cabinet_number" type="text" class="form-control @error('cabinet_number') is-invalid @enderror" name="cabinet_number" value="{{ $user->cabinet_number }}" autocomplete="cabinet_number" autofocus>
+
+                @error('cabinet_number')
+                <span class="invalid-feedback" role="alert">
+                    <strong>{{ $message }}</strong>
+                </span>
+                @enderror
+            </div>
+            <div class="col-md-4">
+                <label for="mobile_phone" class="col-md-4 col-form-label text-md-end">Моб. телефон</label>
+                <input id="mobile_phone" type="text" class="form-control @error('mobile_phone') is-invalid @enderror" name="mobile_phone" value="{{ $user->mobile_phone }}" autocomplete="mobile_phone" autofocus>
+
+                @error('mobile_phone')
+                <span class="invalid-feedback" role="alert">
+                    <strong>{{ $message }}</strong>
+                </span>
+                @enderror
+            </div>
+            <div class="col-md-4">
+                <label for="inner_phone" class="col-md-4 col-form-label text-md-end">Внутр. телефон</label>
+                <input id="inner_phone" type="text" class="form-control @error('inner_phone') is-invalid @enderror" name="inner_phone" value="{{ $user->inner_phone }}" autocomplete="inner_phone" autofocus>
+
+                @error('inner_phone')
+                <span class="invalid-feedback" role="alert">
+                    <strong>{{ $message }}</strong>
+                </span>
+                @enderror
+            </div>
+        </div>
+        <div class="row my-3">
             <h3>Роли</h3>
             @foreach($roles as $role)
             <div class="form-check form-switch col-md-12 m-1">
@@ -86,6 +124,7 @@
             @endforeach
 
         </div>
+
         <div class="row mb-0">
             <div class="col-md-6 offset-md-4">
                 <button type="submit" class="btn btn-primary">Сохранить</button>

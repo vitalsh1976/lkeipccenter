@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Visit extends Model
 {
@@ -28,8 +29,16 @@ class Visit extends Model
     {
         return $this->belongsTo(User::class, 'target_user');
     }
+    public function creator(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'creator_id');
+    }
     public function transport(): BelongsTo
     {
         return $this->belongsTo(Transport::class, 'transport_id');
+    }
+    public function guests(): BelongsToMany
+    {
+        return $this->belongsToMany(Guest::class);
     }
 }

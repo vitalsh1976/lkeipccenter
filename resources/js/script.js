@@ -1,25 +1,169 @@
 document.addEventListener("DOMContentLoaded", function () {
-
-    if (document.getElementById("create-visit-form")){
-        const is_car = document.getElementById("is_transport")
-        const car_data = document.querySelector(".car_data")
-        is_car.addEventListener("change", function(){
-            if(is_car.checked){
-                car_data.classList.remove("d-none")
+    if (document.getElementById("create-visit-form")) {
+        const is_car = document.getElementById("is_transport");
+        const car_data = document.querySelector(".car_data");
+        is_car.addEventListener("change", function () {
+            if (is_car.checked) {
+                car_data.classList.remove("d-none");
             } else {
-                car_data.classList.add("d-none")
+                car_data.classList.add("d-none");
             }
-        })
+        });
         var select_box_element = document.querySelector("#target_user");
 
         dselect(select_box_element, {
             search: true,
         });
+        const container = document.getElementById("visitors-container");
+        if (!container) return;
+
+        // Получаем число из data-next-index (если атрибута нет — ставим 1)
+        let visitorIndex = Number(container.dataset.nextIndex || 1);
+        console.log(visitorIndex);
+        let visitorslistList = [];
+        let visitors_array = document.querySelectorAll(".visitors_array");
+        for (let i = 0; i < visitors_array.length; i++) {
+            // if (visitors_array[i].value == "" && visitors_array.length > 1) {
+            //     visitors_array[i].closest(".visitor_parent").remove();
+            // } else if (visitors_array[i].value != "") {
+            //     visitorslistList.push(visitors_array[i].value);
+            // }
+            visitorslistList.push(visitors_array[i].value);
+        }
+        let add = document.querySelector(".addVisitor");
+        let index = document.querySelectorAll(".authors_array").length;
+        add.addEventListener("click", function () {
+            this.insertAdjacentHTML("beforebegin", makeHTML(visitorIndex));
+            visitorIndex++;
+        });
+
+        function makeHTML(index) {
+            let html = `<div class="col-8 mt-3 visitor_parent">
+            <label class="form-label" for="visitor-1">ФИО гостя</label>
+            <div class="d-flex gap-2">
+            <input type="text" name="visitors[${index}][name]" id="visitor-${index}" class="form-control visitors_array"  placeholder="ФИО гостя" />
+            <input class="form-control email_array" type="text" name="visitors[${index}][email]" id="email-${index}" placeholder="email гостя">
+            <button type="button" class="remove-visitor btn btn-secondary btn-sm">Удалить</button>
+            </div>
+        </div>`;
+            return html;
+        }
+        container.addEventListener("click", (e) => {
+            if (e.target.classList.contains("remove-visitor")) {
+                e.target.closest(".visitor_parent").remove();
+                reindexVisitors(); // Пересчитываем индексы сразу после удаления
+            }
+        });
     }
-    if (document.getElementById("create-transport-form")){
+    // Общедоступная функция
+    function reindexVisitors() {
+        const rows = container.querySelectorAll(".visitor_parent");
+        rows.forEach((row, index) => {
+            const input = row.querySelector('input[name^="visitors"]');
+            if (input) {
+                input.name = `visitors[${index}][name]`;
+                input.id = `visitor-${index}`;
+            }
+        });
+    }
+    if (document.getElementById("edit-visit-form")) {
+        var select_box_element_1 = document.querySelector("#target_user");
+        dselect(select_box_element_1, {
+            search: true,
+        });
+        const is_car = document.getElementById("is_transport");
+        const car_data = document.querySelector(".car_data");
+        is_car.addEventListener("change", function () {
+            if (is_car.checked) {
+                car_data.classList.remove("d-none");
+            } else {
+                car_data.classList.add("d-none");
+            }
+        });
+        const container = document.getElementById("visitors-container");
+        if (!container) return;
+
+        // Получаем число из data-next-index (если атрибута нет — ставим 1)
+        let visitorIndex = Number(container.dataset.nextIndex || 1);
+        console.log(visitorIndex);
+        let visitorslistList = [];
+        let visitors_array = document.querySelectorAll(".visitors_array");
+        for (let i = 0; i < visitors_array.length; i++) {
+            // if (visitors_array[i].value == "" && visitors_array.length > 1) {
+            //     visitors_array[i].closest(".visitor_parent").remove();
+            // } else if (visitors_array[i].value != "") {
+            //     visitorslistList.push(visitors_array[i].value);
+            // }
+            visitorslistList.push(visitors_array[i].value);
+        }
+        let add = document.querySelector(".addVisitor");
+        let index = document.querySelectorAll(".authors_array").length;
+        add.addEventListener("click", function () {
+            this.insertAdjacentHTML("beforebegin", makeHTML(visitorIndex));
+            visitorIndex++;
+        });
+
+        function makeHTML(index) {
+            let html = `<div class="col-8 mt-3 visitor_parent">
+            <label class="form-label" for="visitor-1">ФИО гостя</label>
+            <div class="d-flex gap-2">
+            <input type="text" name="visitors[${index}][name]" id="visitor-${index}" class="form-control visitors_array" />
+            <input class="form-control email_array" type="text" name="visitors[${index}][email]" id="email-${index}" placeholder="email гостя">
+            <button type="button" class="remove-visitor btn btn-secondary btn-sm">Удалить</button>
+            </div>
+        </div>`;
+            return html;
+        }
+        container.addEventListener("click", (e) => {
+            if (e.target.classList.contains("remove-visitor")) {
+                e.target.closest(".visitor_parent").remove();
+                reindexVisitors(); // Пересчитываем индексы сразу после удаления
+            }
+        });
+    }
+    if (document.getElementById("change_status_visit")) {
+        const radios = document.querySelectorAll('input[name="solution"]');
+        const solution_text = document.querySelector(".solution_text")
+        radios.forEach((radio) => {
+            radio.addEventListener("change", (event) => {
+                let value = event.target.value
+                if(value == 2) {
+                    solution_text.classList.remove('d-none')
+                } else {
+                   solution_text.classList.add('d-none')
+                }
+            });
+        });
+    }
+    if (document.getElementById("edit-transport-form")) {
         var select_box_element_1 = document.querySelector("#target_user");
         var select_box_element_2 = document.querySelector("#owner_id");
-        var select_box_element_3 = document.querySelector("#responsible_employee")
+        var select_box_element_3 = document.querySelector(
+            "#responsible_employee",
+        );
+        if (select_box_element_1) {
+            dselect(select_box_element_1, {
+                search: true,
+            });
+        }
+        if (select_box_element_2) {
+            dselect(select_box_element_2, {
+                search: true,
+            });
+        }
+        if (select_box_element_3) {
+            dselect(select_box_element_3, {
+                search: true,
+            });
+        }
+    }
+
+    if (document.getElementById("create-transport-form")) {
+        var select_box_element_1 = document.querySelector("#target_user");
+        var select_box_element_2 = document.querySelector("#owner_id");
+        var select_box_element_3 = document.querySelector(
+            "#responsible_employee",
+        );
 
         dselect(select_box_element_1, {
             search: true,
@@ -30,7 +174,6 @@ document.addEventListener("DOMContentLoaded", function () {
         dselect(select_box_element_3, {
             search: true,
         });
-
     }
 
     if (document.getElementById("edit-news-form")) {
@@ -67,21 +210,24 @@ document.addEventListener("DOMContentLoaded", function () {
 
         return false;
     }
-    if (document.getElementById("create-publication")){
-        let accessType = document.getElementById("accessType")
-        accessType.addEventListener("change", function(){
-            console.log(accessType.value)
-            if(accessType.value == "Внутренний"){
-                document.querySelector(".pdf_file_site_wrapper").style.display = "block";
-                document.querySelector(".pdf_file").innerHTML = "PDF файл для ЕИР";
+    if (document.getElementById("create-publication")) {
+        let accessType = document.getElementById("accessType");
+        accessType.addEventListener("change", function () {
+            console.log(accessType.value);
+            if (accessType.value == "Внутренний") {
+                document.querySelector(".pdf_file_site_wrapper").style.display =
+                    "block";
+                document.querySelector(".pdf_file").innerHTML =
+                    "PDF файл для ЕИР";
             } else {
-                document.querySelector(".pdf_file_site_wrapper").style.display = "none";
+                document.querySelector(".pdf_file_site_wrapper").style.display =
+                    "none";
                 document.querySelector(".pdf_file").innerHTML = "PDF файл";
             }
-        })
+        });
         let form = document.getElementById("create-publication");
-        form.addEventListener("submit", function(e){
-            let errors = []
+        form.addEventListener("submit", function (e) {
+            let errors = [];
             let errorsBlock = document.querySelector(".js-errors");
             let formData = new FormData(form);
             let shortName = formData.get("shortName");
@@ -90,31 +236,31 @@ document.addEventListener("DOMContentLoaded", function () {
             let annotation = formData.get("annotation");
             let publicationType = formData.get("publicationType");
             let publicationYear = formData.get("publicationYear");
-            let authorList = []
-            let authors_array = document.querySelectorAll(".authors_array")
-            for(let i = 0; i < authors_array.length; i++){
-                if(authors_array[i].value == "" && authors_array.length > 1){
-                    authors_array[i].closest('.author_parent').remove()
-                } else if(authors_array[i].value != "") {
-                    authorList.push(authors_array[i].value)
+            let authorList = [];
+            let authors_array = document.querySelectorAll(".authors_array");
+            for (let i = 0; i < authors_array.length; i++) {
+                if (authors_array[i].value == "" && authors_array.length > 1) {
+                    authors_array[i].closest(".author_parent").remove();
+                } else if (authors_array[i].value != "") {
+                    authorList.push(authors_array[i].value);
                 }
             }
-            if (isEmpty(articleTitle)){
+            if (isEmpty(articleTitle)) {
                 errors.push("Полное наименование публикации обязательно.");
             }
-            if (isEmpty(shortName)){
+            if (isEmpty(shortName)) {
                 errors.push("Краткое наименование публикации обязательно.");
             }
-            if (isEmpty(publicationTitle)){
+            if (isEmpty(publicationTitle)) {
                 errors.push("Название издания обязательно.");
             }
-            if (isEmpty(annotation)){
+            if (isEmpty(annotation)) {
                 errors.push("Аннотация обязательна.");
             }
-            if (isEmpty(publicationYear)){
+            if (isEmpty(publicationYear)) {
                 errors.push("Год обязателен.");
             }
-            if(authorList.length == 0){
+            if (authorList.length == 0) {
                 errors.push("Укажите хотя бы одного автора публикации.");
             }
             let publ_image = formData.get("photo");
@@ -132,9 +278,10 @@ document.addEventListener("DOMContentLoaded", function () {
             if (!isFile) {
                 errors.push("Прикрепите PDF файл");
             }
-            if(accessType.value == "Внутренний"){
+            if (accessType.value == "Внутренний") {
                 let siteFile = formData.get("pdf_file_site");
-                if (siteFile["name"] != "" && siteFile["size"] > 0) isSiteFile = true;
+                if (siteFile["name"] != "" && siteFile["size"] > 0)
+                    isSiteFile = true;
                 if (!isSiteFile) {
                     errors.push("Прикрепите PDF файл для сайта");
                 }
@@ -161,7 +308,7 @@ document.addEventListener("DOMContentLoaded", function () {
             } else {
                 // e.stopPropagation()
             }
-        })
+        });
     }
     if (document.getElementById("create-conf-req")) {
         let form = document.getElementById("create-conf-req");
@@ -439,18 +586,18 @@ document.addEventListener("DOMContentLoaded", function () {
                     pdfsearch.removeAttribute("disabled");
                     pdfsearch.focus();
                 }
-            }, 1000)
+            }, 1000),
         );
     }
 
-    let events = document.getElementById("events")
-    if(events){
+    let events = document.getElementById("events");
+    if (events) {
         let eventsListener = document.getElementById("eventList");
         var options = {
             valueNames: ["begin_date", "end_date"],
             page: 15,
             pagination: true,
-            indexAsync: true
+            indexAsync: true,
         };
         var eventsList = new List(eventsListener, options);
     }

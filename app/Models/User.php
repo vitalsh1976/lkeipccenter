@@ -9,6 +9,8 @@ use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use Spatie\Permission\Traits\HasRoles;
 use App\Notifications\ResetPasswordNotification;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class User extends Authenticatable
@@ -24,7 +26,10 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
-        'department_id'
+        'department_id',
+        'cabinet_number',
+        'mobile_phone',
+        'inner_phone'
     ];
 
     /**
@@ -37,7 +42,7 @@ class User extends Authenticatable
         'remember_token',
     ];
 
-    protected $with = ['department'];
+    protected $with = ['department', 'boss'];
 
     /**
      * The attributes that should be cast.
@@ -60,5 +65,13 @@ class User extends Authenticatable
     public function department()
     {
         return $this->belongsTo(Department::class);
+    }
+    public function boss():HasOne
+    {
+        return $this->hasOne(Department::class, 'is_boss');
+    }
+    public function deputy():HasOne
+    {
+        return $this->hasOne(Department::class, 'is_deputy');
     }
 }

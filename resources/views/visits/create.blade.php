@@ -19,19 +19,39 @@
     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
 </div>
 @endif
+@php
+    // Берем старые данные из сессии или создаем 1 пустой блок по умолчанию
+    $visitors = old('visitors', [['name' => '', 'email' => '']]);
+    $nextIndex = !empty($visitors) ? (max(array_keys($visitors)) + 1) : 0;
+@endphp
 <h4 class="text-center">Создание заявки на проход</h4>
 <div class="p-3 border rounded">
-    <form action="{{ route('visits.store') }}" method="POST" id="create-visit-form">
+    <form action="{{ route('visits.store') }}" method="POST" id="create-visit-form" autocomplete="on">
         @csrf
         @method('POST')
-        <div class="row">
-            <div class="col-6">
-                <label class="form-label" for="visitor">ФИО гостя</label>
-                <input class="form-control" type="text" name="visitor" id="visitor" placeholder="ФИО гостя" value="{{ old('visitor') }}">
+        <div class="row border p-2 m-2 rounded-3" id="visitors-container" data-next-index="{{ $nextIndex }}">
+            @foreach ($visitors as $index => $visitor)
+            <div class="col-8 mt-3 visitor_parent">
+                <label class="form-label" for="visitor-0">ФИО гостя</label>
+                <div class="d-flex gap-2">
+                    <input class="form-control visitors_array" type="text" name="visitors[{{ $index }}][name]" id="visitor-{{ $index }}" placeholder="ФИО гостя" value="{{ $visitor['name'] ?? '' }}">
+                    <input class="form-control email_array" type="text" name="visitors[{{ $index }}][email]" id="email-{{ $index }}" placeholder="email гостя" value="{{ $visitor['email'] ?? '' }}">
+                    <button type="button" class="remove-visitor btn btn-secondary btn-sm">Удалить</button>
+                </div>
             </div>
+
+            @endforeach
+            <button type="button" class="btn btn-info addVisitor col-3 mt-5">Добавить гостя</button>
+
+        </div>
+        <div class="row">
             <div class="col-6">
                 <label class="form-label" for="organization">Организация</label>
                 <input class="form-control" type="text" name="organization" id="organization" placeholder="Организация" value="{{ old('organization') }}">
+            </div>
+            <div class="col-3">
+                <label class="form-label" for="phone">Телефон</label>
+                <input class="form-control" type="text" name="phone" id="phone" placeholder="Телефон" value="{{ old('phone') }}">
             </div>
         </div>
         <div class="row">

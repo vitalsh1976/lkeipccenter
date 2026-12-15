@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 use App\Models\Filter;
+use App\Models\Serie;
 
 class PublicationController extends Controller
 {
@@ -31,7 +32,10 @@ class PublicationController extends Controller
      */
     public function create()
     {
-        return view('publications.create', []);
+        $series = Serie::all();
+        return view('publications.create', [
+            'series' => $series
+        ]);
     }
 
     /**
@@ -76,10 +80,20 @@ class PublicationController extends Controller
                 $publication->filters()->attach($eId);
             }
         }
+        if (isset($request->series)) {
+            foreach ($request->series as $sId) {
+                $publication->series()->attach($sId);
+            }
+        }
 
         $filters = [];
         foreach ($publication->filters as $filter) {
             array_push($filters, $filter->eipc_id);
+            // dd($filter->eipc_id);
+        }
+        $series = [];
+        foreach ($publication->series as $serie) {
+            array_push($series, $serie->id);
             // dd($filter->eipc_id);
         }
         $request->file('pdf_file')->storeAs(
@@ -127,7 +141,7 @@ class PublicationController extends Controller
             }
         }
         // die();
-        $ch = curl_init('https://eipc.center/scripts/create_material_from_lk.php');
+        $ch = curl_init('https://eipc/scripts/create_material_from_lk.php');
         $siteFile = null;
         if ($request->accessType == "Внутренний") {
             $siteFile = new \CURLFile($_FILES['pdf_file_site']['tmp_name'], $_FILES['pdf_file_site']['type'], $_FILES['pdf_file_site']['name']);
@@ -147,6 +161,7 @@ class PublicationController extends Controller
             'publicationYear' => $request->publicationYear,
             'authors' => $authorsString,
             'filters' => json_encode($filters),
+            'series' => json_encode($series),
             'photo' => new \CURLFile($_FILES['photo']['tmp_name'], $_FILES['photo']['type'], $_FILES['photo']['name']),
             'pdf_file' => $siteFile,
         ];
@@ -157,8 +172,8 @@ class PublicationController extends Controller
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
         curl_setopt($ch, CURLOPT_HEADER, false);
-        $html = curl_exec($ch);
-        curl_close($ch);
+        // $html = curl_exec($ch);
+        // curl_close($ch);
         // dd(curl_error($ch));
 
         // $eirData = (object) [
@@ -226,12 +241,14 @@ class PublicationController extends Controller
      */
     public function edit($id)
     {
+        $series = Serie::all();
         $filters = Filter::all();
         $publication = Publication::with('authors')->find($id);
         // dd($publication);
         return view('publications.edit', [
             'publication' => $publication,
-            'filters' => $filters
+            'filters' => $filters,
+            'series' => $series
         ]);
     }
 
@@ -269,6 +286,7 @@ class PublicationController extends Controller
         $publication->user_id = Auth::id();
         $publication->save();
         $publication->filters()->sync($request->filters);
+        $publication->series()->sync($request->series);
         PublicationAuthors::where('publication_id', $id)->delete();
         $authorsString = '';
         foreach ($request->authorList as $key => $value) {
@@ -284,6 +302,11 @@ class PublicationController extends Controller
         $filters = [];
         foreach ($publication->filters as $filter) {
             array_push($filters, $filter->eipc_id);
+            // dd($filter->eipc_id);
+        }
+        $series = [];
+        foreach ($publication->series as $serie) {
+            array_push($series, $serie->id);
             // dd($filter->eipc_id);
         }
 
@@ -302,6 +325,7 @@ class PublicationController extends Controller
             'publicationYear' => $request->publicationYear,
             'authors' => $authorsString,
             'filters' => json_encode($filters),
+            'series' => json_encode($series),
             // 'photo' => new \CURLFile($imagePath),
             // 'pdf_file' => $siteFile,
         ];
@@ -312,10 +336,10 @@ class PublicationController extends Controller
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
         curl_setopt($ch, CURLOPT_HEADER, false);
-        $html = curl_exec($ch);
+        // $html = curl_exec($ch);
         curl_close($ch);
 
-        return redirect()->route('publications.index')->with('success', $html . "Публикация успешно изменена, Ответ eipc.center - " . curl_getinfo($ch, CURLINFO_HTTP_CODE));
+        return redirect()->route('publications.index')->with('success', "Публикация успешно изменена.");
     }
 
     /**

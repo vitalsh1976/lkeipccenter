@@ -9,7 +9,7 @@
     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
 </div>
 @endif
-    
+
     <table class="table table-bordered caption-top">
     <caption>Список сотрудников</caption>
         <thead>
@@ -18,6 +18,9 @@
                 <th scope="col">ФИО</th>
                 <th scope="col">Email</th>
                 <th scope="col">Отдел</th>
+                <th scope="col">Кабинет</th>
+                <th scope="col">Моб. тел</th>
+                <th scope="col">Внутр. тел</th>
                 <th scope="col">Действие</th>
             </tr>
         </thead>
@@ -29,6 +32,9 @@
                 <td>{{$user->name}}</td>
                 <td>{{$user->email}}</td>
                 <td>@isset($user->department->name){{ $user->department->name }} @endisset</td>
+                <td>{{ $user->cabinet_number }}</td>
+                <td>{{ $user->mobile_phone }}</td>
+                <td>{{ $user->inner_phone }}</td>
                 <td>
                     <a href="{{ route('users.edit', $user->id) }}">Редактировать</a>
                 </td>

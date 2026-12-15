@@ -23,12 +23,13 @@ class StoreTransportRequest extends FormRequest
     {
         return [
             'car_number' => 'required:string',
+            'car_model' => 'string|nullable',
             'access_mode' => 'required:string',
             'target_user' => 'exclude_unless:access_mode,Разовый въезд|required|integer',
             'date_in' => 'exclude_unless:access_mode,Разовый въезд,Погрузка / разгрузка|required|date',
             'time_in' => 'exclude_unless:access_mode,Разовый въезд,Погрузка / разгрузка|required|date_format:H:i',
-            'time_out' => 'exclude_unless:access_mode,Погрузка / разгрузка|required|date_format:H:i',
-            'long' => 'exclude_unless:access_mode,Разовый въезд|required|string',
+            'time_out' => 'exclude_unless:access_mode,Разовый въезд,Погрузка / разгрузка|required|date_format:H:i',
+            // 'long' => 'exclude_unless:access_mode,Разовый въезд|required|string',
 
             'owner_id' => 'exclude_unless:access_mode,"Постоянный автомобиль"|required|integer',
 

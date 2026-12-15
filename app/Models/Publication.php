@@ -17,7 +17,7 @@ class Publication extends Model
     ];
 
 
-    protected $with = ['user', 'authors', 'filters'];
+    protected $with = ['user', 'authors', 'filters', 'series'];
 
     public function user()
     {
@@ -32,5 +32,9 @@ class Publication extends Model
     public function filters()
     {
         return $this->belongsToMany(Filter::class, 'publication_filter');
+    }
+    public function series()
+    {
+        return $this->belongsToMany(Serie::class, 'publications_series');
     }
 }

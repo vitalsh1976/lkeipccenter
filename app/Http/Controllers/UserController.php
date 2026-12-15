@@ -52,14 +52,13 @@ class UserController extends Controller
     {
         $userId = Auth::user()->id;
 
-        if($userId == $id){
+        if ($userId == $id) {
             return view('user.show', [
                 'user' => User::find($id)
             ]);
         } else {
             return redirect()->route('home');
         }
-        
     }
 
     /**
@@ -92,17 +91,29 @@ class UserController extends Controller
      */
     public function update(Request $request, $id)
     {
-        // dd($request);
-        
-        $user = User::find($id);
+        $user = User::findOrFail($id);
         $user->update([
             'name' => $request->name,
             'email' => $request->email,
-            'department_id' => $request->department
+            'department_id' => $request->department,
+            'cabinet_number' => $request->cabinet_number,
+            'mobile_phone' => $request->mobile_phone,
+            'inner_phone' => $request->inner_phone
         ]);
         $user->syncRoles($request->roles);
+        if ($request->is_boss) {
+            // Если пользователь был боссом в другом отделе — снимаем его оттуда
+            Department::where('is_boss', $user->id) // замените 'boss_id' на ваше имя колонки
+                ->where('id', '!=', $request->department)
+                ->update(['is_boss' => null]);
+            $dep = Department::findOrFail($request->department);
+            $dep->boss()->associate($user);
+            $dep->save();
+        } else {
+            Department::where('is_boss', $user->id)
+                ->update(['is_boss' => null]);
+        }
         return redirect()->route('users.index')->with('success', 'Данные пользователя успешно изменены');
-
     }
 
     /**

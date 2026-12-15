@@ -76,8 +76,8 @@
                         <input class="form-control" type="time" name="time_in" id="time_in" placeholder="Выберите время" value="{{ old('time_in') }}">
                     </div>
                     <div class="col-4 mt-3">
-                        <label class="form-label" for="long">Разрешение действует (мин)</label>
-                        <input class="form-control" type="number" name="long" id="long" placeholder="Введите время действия разрешения" value="{{ old('long') }}">
+                        <label class="form-label" for="time_out">Время выезда</label>
+                        <input class="form-control" type="time" name="time_out" id="time_out" placeholder="Введите время действия разрешения" value="{{ old('time_out') }}">
                     </div>
                 </div>
                 <input type="hidden" name="access_mode" id="access_mode" value="Разовый въезд">
