@@ -27,6 +27,7 @@
 @endif
 
 <div class="container">
+    <a href="{{ route('visits.create') }}" class="btn btn-dark my-5">Создать заявку</a>
     <div>
         <table class="table">
             <thead>
@@ -57,7 +58,11 @@
                     <td>{{ $visit->user->name }}</td>
                     <!-- тут можно сделать ссылку на транспорт -->
                     <td>@isset($visit->transport_id) {{$visit->transport->car_number}} <br> {{$visit->transport->car_model}} @else Нет @endisset</td>
-                    <td>@if($visit->status == 1) Проверка @elseif($visit->status == 2) Отклонено @else Утверждено @endif</td>
+                    <td>@if($visit->status == 1) <p class="text-warning fw-bold">Проверка</p> @elseif($visit->status == 2) <p class="text-danger fw-bold">Отклонено</p>
+                    @foreach($visit->reasons as $reason)
+                    <p class="m-1 p-1 border rounded"><small>{{ $reason->message }}</small></p>
+                    @endforeach
+                    @else <p class="text-success fw-bold">Утверждено</p> @endif</td>
                     <td>@if($visit->creator->id == auth()->id()) <a href="/visits/{{$visit->id}}/edit">Изменить</a> @else <a href="/visits/{{$visit->id}}">Изменить статус</a> @endif</td>
                 </tr>
                 @endforeach

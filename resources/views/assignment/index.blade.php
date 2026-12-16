@@ -26,14 +26,14 @@
 </div>
 @endif
 <div class="users-container">
-<figure class="text-start">
-  <blockquote class="blockquote">
-  Поручения работают в тестовом режиме.
-  </blockquote>
-  <figcaption class="blockquote-footer">
-  Обо всех ошибках, пожеланиях и прочее сообщайте разработчикам.
-  </figcaption>
-</figure>
+  <figure class="text-start">
+    <blockquote class="blockquote">
+      Поручения работают в тестовом режиме.
+    </blockquote>
+    <figcaption class="blockquote-footer">
+      Обо всех ошибках, пожеланиях и прочее сообщайте разработчикам.
+    </figcaption>
+  </figure>
   @role('secretariat')
   <div class="d-grid gap-2 d-md-flex justify-content-md-end">
     <a href="{{route('assignment-create')}}" class="btn btn-success m-2">Добавить поручение</a>
@@ -72,7 +72,7 @@
             <a class="dropdown-toggle text-decoration-none" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
               смотреть
             </a>
-            <ul class="dropdown-menu dropdown-menu-start" aria-labelledby="dropdownMenuButton1" style="border: none !important" >
+            <ul class="dropdown-menu dropdown-menu-start" aria-labelledby="dropdownMenuButton1" style="border: none !important">
               @foreach($assign->comments as $comment)
               <li>
                 <div class="toast fade show" role="alert" aria-live="assertive" aria-atomic="true">
@@ -80,7 +80,7 @@
                     <strong class="me-auto">{{ $comment->user->name }}</strong>
                   </div>
                   <div class="toast-body">
-                  {{ $comment->text }}
+                    {{ $comment->text }}
                   </div>
                 </div>
               </li>

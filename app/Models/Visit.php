@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Visit extends Model
 {
@@ -40,5 +41,9 @@ class Visit extends Model
     public function guests(): BelongsToMany
     {
         return $this->belongsToMany(Guest::class);
+    }
+    public function reasons(): HasMany
+    {
+        return $this->hasMany(Reason::class, 'visit_id');
     }
 }

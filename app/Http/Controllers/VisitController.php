@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreVisitRequest;
 use App\Http\Requests\UpdateVisitRequest;
 use App\Models\Guest;
+use App\Models\Reason;
 use App\Models\Transport;
 use App\Models\User;
 use App\Models\Visit;
@@ -29,14 +30,13 @@ class VisitController extends Controller
                 })
                 ->get();
         } else {
-            $visits = Visit::with(['user', 'creator', 'transport'])
+            $visits = Visit::with(['user', 'creator', 'transport', 'reasons'])
                 ->whereHas('creator', function ($query) use ($currentUser) {
                     $query->where('id', '=', $currentUser->id);
                 })
                 ->get();
         }
-
-
+        // dd($visits);
         // $visits = Visit::with(['user', 'creator', 'transport'])->get();
         return view('visits.index', [
             'visits' => $visits
@@ -228,6 +228,12 @@ class VisitController extends Controller
         $currentUser = auth()->user();
         if ($currentUser->boss || $currentUser->deputy) {
             $visit->status = $request->solution;
+            if($request->reason){
+                $reason = new Reason();
+                $reason->message = $request->reason;
+                $reason->visit_id = $visit->id;
+                $reason->save();
+            }
             $visit->save();
 
             if ($visit->transport()->exists()) {
