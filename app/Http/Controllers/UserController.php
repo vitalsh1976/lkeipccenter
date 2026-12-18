@@ -128,4 +128,20 @@ class UserController extends Controller
         $user->delete();
         return redirect()->route('users.index')->with('success', 'Сотрудник успешно удален');
     }
+
+    public function showDepartmentUsers()
+    {
+        $currentUser = auth()->user();
+        if($currentUser->department->is_boss === auth()->id()){
+
+            $department = Department::find($currentUser->department->id);
+            $users = User::where('department_id', $currentUser->department->id)->get();
+            return view('user.department-users', [
+                'users' => $users,
+                'department' => $department
+            ]);
+        } else {
+            return redirect()->route('home');
+        }
+    }
 }

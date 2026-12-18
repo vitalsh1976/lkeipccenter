@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Artisan;
 use App\Http\Controllers\AssignmentController;
 use App\Http\Controllers\BearController;
 use App\Http\Controllers\DeliveryController;
+use App\Http\Controllers\DepartmentController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\TransportController;
 use App\Http\Controllers\VisitController;
@@ -167,6 +168,9 @@ Route::middleware(['auth'])->group(function () {
 
     // тут только пользователь, который создал заявку
     Route::resource('transports', TransportController::class)->only(['edit', 'update']);
+
+    Route::get('department-users', [UserController::class, 'showDepartmentUsers'])->name('showDepartmentUsers');
+    Route::patch('change-deputy/{department}/{user_id}', [DepartmentController::class, 'changeDeputy'])->name('change-deputy');
 });
 
 // Route::get('/auth/redirect', function () {

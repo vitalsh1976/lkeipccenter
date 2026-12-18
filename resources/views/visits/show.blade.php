@@ -26,6 +26,15 @@
             <div class="col">
                 <h3>Заявка на проход</h3>
                 <p>Создал: {{ $visit->creator->name }}</p>
+                <p class="h5">Посетитель(и)</p>
+                <div class="row justify-content-center">
+                    @foreach($visit->guests as $user)
+                    <div class="col border rounded p-2 m-1">
+                        <p>{{ $user->name }}</p>
+                        <p>{{ $user->email }}</p>
+                    </div>
+                    @endforeach
+                </div>
                 <p>Дата визита: {{ $visit->visit_date }}</p>
                 <p>Время начала: {{ $visit->start_time }}</p>
                 <p>Дата окончания: {{ $visit->end_time }}</p>
