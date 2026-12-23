@@ -11,7 +11,7 @@
     @endif
 
     <table class="table table-bordered caption-top">
-        <caption>Список сотрудников</caption>
+        <caption>Список сотрудников отдела &laquo;{{ $department->name }}&raquo;</caption>
         <thead>
             <tr>
                 <th scope="col">№ п/п</th>

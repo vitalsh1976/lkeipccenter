@@ -25,15 +25,15 @@
 		  <div class="circle_active"></div>
         </a>
       </li>
-      <li class="{{ Request::routeIs('visits.create') ? 'actives' : '' }}">
+      <li class="{{ Request::routeIs('visits.index') ? 'actives' : '' }}">
         <a href="{{ route('visits.index') }}" class="nav-link nav-link-left text-black with-icon mx-0">
 		  <div class="circle"></div>
           Заявка на проход
 		  <div class="circle_active"></div>
         </a>
       </li>
-      <li class="{{ Request::routeIs('transports.create') ? 'actives' : '' }}">
-        <a href="{{ route('transports.create') }}" class="nav-link nav-link-left text-black with-icon mx-0">
+      <li class="{{ Request::routeIs('transports.index') ? 'actives' : '' }}">
+        <a href="{{ route('transports.index') }}" class="nav-link nav-link-left text-black with-icon mx-0">
 		  <div class="circle"></div>
           Заявка на транспорт
 		  <div class="circle_active"></div>

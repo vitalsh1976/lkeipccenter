@@ -15,7 +15,10 @@ class TransportController extends Controller
      */
     public function index()
     {
-        //
+        $transports = Transport::all();
+        return view('transport.index', [
+            'transports' => $transports
+        ]);
     }
 
     /**
@@ -35,6 +38,7 @@ class TransportController extends Controller
     public function store(StoreTransportRequest $request)
     {
         $validated = $request->validated();
+        $currentUser = auth()->user();
         $transport = new Transport();
         $transport->creator_id = Auth::id();
         $transport->car_number = $validated['car_number'];
@@ -50,8 +54,9 @@ class TransportController extends Controller
         $transport->load_zone = $validated['load_zone'] ?? null;
         $transport->target_user = $validated['target_user'] ?? null;
         $transport->responsible_employee = $validated['responsible_employee'] ?? null;
+        $transport->status = $currentUser->boss || $currentUser->deputy ? 3 : 1;
         $transport->save();
-        return redirect()->back();
+        return redirect()->route('transports.index')->with('success', "Заявка на автомобиль успешно создана.");;
 
     }
 

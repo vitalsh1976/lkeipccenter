@@ -164,7 +164,7 @@ Route::middleware(['auth'])->group(function () {
 
     // тут только пользователь, который создал заявку
     Route::resource('visits', VisitController::class)->only(['edit', 'update']);
-    Route::resource('transports', TransportController::class)->only(['create', 'store']);
+    Route::resource('transports', TransportController::class)->only(['create', 'store', 'index']);
 
     // тут только пользователь, который создал заявку
     Route::resource('transports', TransportController::class)->only(['edit', 'update']);
